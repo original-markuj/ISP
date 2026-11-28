@@ -651,3 +651,75 @@
 //    public string weight;
 //    public bool isBigYams;
 //}
+
+//Rect rect = new Rect();
+//string operation = "";
+//try
+//{
+//    while (operation == "")
+//    {
+//        Console.Write("Enter operation: ");
+//        operation = Console.ReadLine();
+//    }
+//}
+//catch(Exception e)
+//{
+//    Console.WriteLine(e.Message);
+//}
+
+
+//Console.WriteLine(rect.area(operation));
+
+//class Rect
+//{
+//    private double width;
+//    private double height;
+//    public double getWidth()
+//    {
+//        return width;
+//    }
+//    public double getHeight()
+//    { 
+//        return height;
+//    }
+//    public double area(string i)
+//    {
+//        double S = 0;
+//        switch (i)
+//        {
+//            case "sqr": S = width * height;
+//                break;
+//            case "per":
+//                S = (width + height) * 2;
+//                break;
+//            default: S = 0; break;
+//        }
+//        return S;
+//    }
+//}
+
+Trex trex = new Trex();
+
+Console.WriteLine(trex.Width);
+
+class Trex
+{
+    private double width;
+    private double height;
+    private bool yams;
+    public double Width
+    {
+        get { return width; }
+        set { width = value; }
+    }
+    public double Height
+    {
+        get { return height; }
+        set { height = value; }
+    }
+    public bool Yams
+    {
+        get { return yams; }
+        set { yams = value; }
+    }
+}
