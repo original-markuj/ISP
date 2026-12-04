@@ -11,13 +11,21 @@ try
     Console.Write("Enter book's cost: ");
     double cost = double.Parse(Console.ReadLine());
 
-    Console.Write("Enter book's discount: ");
+    Console.Write("Enter book's discount (leave 0 for lab 9): ");
     int discount = int.Parse(Console.ReadLine());
 
-    Book book = new Book(name,pages,cost);
-    Library library = new Library(name,pages,cost,discount);
+    if (discount == 0)
+    {
+        Book book = new Book(name, pages, cost);
 
-    library.PrintAll();
+        book.printStats();
+    }
+    else
+    {
+        Library library = new Library(name, pages, cost, discount);
+
+        library.PrintAll();
+    }
 }
 catch(Exception e)
 {
