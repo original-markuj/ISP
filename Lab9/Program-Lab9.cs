@@ -1,4 +1,4 @@
-﻿// Вариант 13 Средний Уровень
+﻿// Вариант 13 Средний Уровень (Лаба 9 + 10)
 
 try
 {
@@ -11,9 +11,13 @@ try
     Console.Write("Enter book's cost: ");
     double cost = double.Parse(Console.ReadLine());
 
-    Book book = new Book(name,pages,cost);
+    Console.Write("Enter book's discount: ");
+    int discount = int.Parse(Console.ReadLine());
 
-    book.printStats();
+    Book book = new Book(name,pages,cost);
+    Library library = new Library(name,pages,cost,discount);
+
+    library.PrintAll();
 }
 catch(Exception e)
 {
@@ -60,5 +64,50 @@ class Book
     {
         Console.WriteLine($" Book's name: {Name}\n Amount of Pages: {Pages}\n Book's Cost: " +
             $"{Cost}\n Cost per Page: {CostPerPage()}");
+    }
+}
+
+class Library: Book
+{
+    private string name;
+    private int pages;
+    private double cost;
+    private int discount;
+    public Library(string _name, int _pages, double _cost, int _discount)
+        : base( _name, _pages, _cost )
+    {
+        Name = _name;
+        Pages = _pages;
+        Cost = _cost;
+        discount = _discount;
+    }
+    public string Name
+    {
+        private get { return name; }
+        set { name = value; }
+    }
+    public int Pages
+    {
+        private get { return pages; }
+        set { pages = value; }
+    }
+    public double Cost
+    {
+        private get { return cost; }
+        set
+        {
+            string[] sName = name.Split(" ");
+            if (sName[0] == "Программирование") value *= 2;
+            cost = value;
+        }
+    }
+    private double CostWithDiscount()
+    {
+        return cost - (cost * discount / 100);
+    }
+    public void PrintAll()
+    {
+        base.printStats();
+        Console.WriteLine($" Cost with discount: {CostWithDiscount()}");
     }
 }
