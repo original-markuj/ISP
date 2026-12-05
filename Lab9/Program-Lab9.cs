@@ -18,7 +18,7 @@ try
     {
         Book book = new Book(name, pages, cost);
 
-        book.printStats();
+        Console.WriteLine(book.ToString());
     }
     else
     {
@@ -68,10 +68,10 @@ class Book
     {
         return cost / pages;
     }
-    public void printStats()
+    public override string? ToString()
     {
-        Console.WriteLine($" Book's name: {Name}\n Amount of Pages: {Pages}\n Book's Cost: " +
-            $"{Cost}\n Cost per Page: {CostPerPage()}");
+        return $" Book's name: {Name}\n Amount of Pages: {Pages}\n Book's Cost: " +
+            $"{Cost}\n Cost per Page: {CostPerPage()}";
     }
 }
 
@@ -115,7 +115,7 @@ class Library: Book
     }
     public void PrintAll()
     {
-        base.printStats();
+        base.ToString();
         Console.WriteLine($" Cost with discount: {CostWithDiscount()}");
     }
 }
